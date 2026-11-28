@@ -61,6 +61,11 @@ a { color: var(--navy); }
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+}
+
+.brand > div {
+  min-width: 0;
 }
 
 .brand svg { flex: none; }
@@ -77,6 +82,9 @@ a { color: var(--navy); }
   letter-spacing: 0;
   opacity: 0.8;
   font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tabs {

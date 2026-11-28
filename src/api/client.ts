@@ -1,4 +1,5 @@
-import type { ApiErrorBody, Inspection, ScheduleResponse } from './types'
+import type { ApiErrorBody, Expert, Inspection, ScheduleResponse } from './types'
+import { rememberExpert } from './expert'
 
 const CACHE_MS = 45_000
 
@@ -47,6 +48,7 @@ export async function getSchedule(dateFrom: string, dateTo: string, force = fals
   const response = await fetch(url, { headers: authHeaders() })
   if (!response.ok) throw await parseError(response)
   const data = (await response.json()) as ScheduleResponse
+  rememberExpert(data.expert)
   scheduleCache = { key, at: Date.now(), data }
   return data
 }
@@ -78,7 +80,9 @@ export async function saveDay(body: {
 export async function getInspection(id: string): Promise<Inspection> {
   const response = await fetch(`${apiBase()}/expert/inspection/${id}`, { headers: authHeaders() })
   if (!response.ok) throw await parseError(response)
-  return (await response.json()) as Inspection
+  const inspection = (await response.json()) as Inspection
+  rememberExpert(inspection.expert)
+  return inspection
 }
 
 export async function confirmInspection(id: string): Promise<void> {

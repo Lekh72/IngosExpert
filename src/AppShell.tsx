@@ -1,6 +1,8 @@
 import { NavLink } from 'react-router-dom'
+import { useExpertName } from './api/expert'
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const expertName = useExpertName()
   return (
     <div className="app">
       <header className="header">
@@ -11,7 +13,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </svg>
           <div>
             <span className="brand-title">ИНГОССТРАХ</span>
-            <span className="brand-sub">Рабочее место эксперта</span>
+            <span className="brand-sub">{expertName || 'Рабочее место эксперта'}</span>
           </div>
         </div>
         <nav className="tabs">

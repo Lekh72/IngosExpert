@@ -19,9 +19,15 @@ export interface DaySchedule {
   slots: Slot[]
 }
 
+export interface Expert {
+  id: string
+  name: string
+}
+
 export interface ScheduleResponse {
   date_from: string
   date_to: string
+  expert?: Expert
   addresses: string[]
   days: DaySchedule[]
 }
@@ -43,6 +49,7 @@ export interface Inspection {
   confirmed_by_expert: boolean
   comment: string
   documents: InspectionDocument[]
+  expert?: Expert
 }
 
 export interface ApiErrorBody {
