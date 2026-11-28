@@ -1,0 +1,139 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap");
+
+:root {
+  --navy: #0b3a82;
+  --navy-deep: #07285c;
+  --accent: #e30613;
+  --bg: #f3f6fa;
+  --card: #ffffff;
+  --text: #1b2430;
+  --muted: #5e6a78;
+  --line: #e2e8f0;
+  --free: #1f8a4c;
+  --busy: #1d6fe0;
+  --confirmed: #6b46c1;
+  --unavailable: #c5ced8;
+  --empty: #eef2f6;
+  --shadow: 0 8px 24px rgba(11, 58, 130, 0.08);
+  font-family: Manrope, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a { color: var(--navy); }
+
+#root {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 16px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand svg { flex: none; }
+
+.brand-title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 15px;
+}
+
+.brand-sub {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.8;
+  font-size: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tabs a {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 10px 8px 12px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+
+.tabs a.active {
+  color: #fff;
+  border-bottom-color: var(--accent);
+}
+
+.main {
+  padding: 12px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.primary, .ghost {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 0;
+  padding: 0 16px;
+  font-weight: 700;
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary:disabled {
+  background: #f3b4b8;
+  cursor: default;
+}
+
+.ghost {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row > * { flex: 1; }

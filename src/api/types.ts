@@ -1,0 +1,51 @@
+export type SlotState = 'free' | 'busy' | 'unavailable' | 'empty'
+
+export interface Slot {
+  time: string
+  state: SlotState
+  inspection_id?: string
+  client?: string
+  confirmed?: boolean
+  reason?: string
+}
+
+export interface DaySchedule {
+  date: string
+  working: boolean
+  address: string
+  step: number
+  time_from: string
+  time_to: string
+  slots: Slot[]
+}
+
+export interface ScheduleResponse {
+  date_from: string
+  date_to: string
+  addresses: string[]
+  days: DaySchedule[]
+}
+
+export interface InspectionDocument {
+  id: string
+  name: string
+  url: string
+}
+
+export interface Inspection {
+  inspection_id: string
+  date: string
+  time: string
+  address: string
+  client: { name: string; phone: string; policy: string }
+  vehicle: { vin: string; plate: string }
+  status: string
+  confirmed_by_expert: boolean
+  comment: string
+  documents: InspectionDocument[]
+}
+
+export interface ApiErrorBody {
+  error?: string
+  message?: string
+}
