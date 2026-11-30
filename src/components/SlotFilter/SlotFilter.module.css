@@ -1,0 +1,23 @@
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filters button {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 6px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.filters button.active {
+  background: var(--navy);
+  color: #fff;
+}

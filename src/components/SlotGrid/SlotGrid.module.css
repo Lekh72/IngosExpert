@@ -37,6 +37,8 @@
 .free { background: var(--free); }
 .busy { background: var(--busy); }
 .busyConfirmed, .confirmed { background: var(--confirmed); }
+.unconfirmed { background: var(--unconfirmed); }
+.cancelled { background: var(--cancelled); }
 .unavailable { background: var(--unavailable); color: #3d4854; }
 .empty { background: var(--empty); color: var(--muted); }
 

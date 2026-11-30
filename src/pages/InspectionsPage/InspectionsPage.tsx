@@ -1,5 +1,8 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { formatDayTitle } from '../../utils/dates'
+import { slotMatches } from '../../utils/slots'
+import { SlotFilter, type SlotFilterValue } from '../../components/SlotFilter/SlotFilter'
 import { SlotGrid } from '../../components/SlotGrid/SlotGrid'
 import { Loading, Message } from '../../components/ScreenState/ScreenState'
 import { WeekSwitcher } from '../../components/WeekSwitcher/WeekSwitcher'
@@ -10,10 +13,13 @@ export function InspectionsPage() {
   const week = useWeek()
   const schedule = useSchedule(week.dateFrom, week.dateTo)
   const navigate = useNavigate()
-  const busyCount = schedule.data?.days.reduce((count, day) => count + day.slots.filter((slot) => slot.state === 'busy').length, 0) ?? 0
+  const [filter, setFilter] = useState<SlotFilterValue>('all')
+  const visibleDays = schedule.data?.days
+    .map((day) => ({ ...day, slots: day.slots.filter((slot) => slot.state === 'busy' && slotMatches(slot, filter)) }))
+    .filter((day) => day.slots.length > 0) ?? []
 
   if (schedule.loading && !schedule.data) return <Loading />
-  if (schedule.error?.status === 401) return <Message text="Обратитесь к администратору для привязки" />
+  if (schedule.error?.status === 401) return <Message text={schedule.error.message} />
   if (schedule.error && !schedule.data) {
     return <Message text={schedule.error.message} action="Повторить" onAction={schedule.reload} />
   }
@@ -21,8 +27,9 @@ export function InspectionsPage() {
   return (
     <>
       <WeekSwitcher label={week.label} onPrev={week.prev} onNext={week.next} />
-      {busyCount === 0 && <Message text="На выбранный период осмотров нет" />}
-      {schedule.data?.days.filter((day) => day.working).map((day) => (
+      <SlotFilter value={filter} onChange={setFilter} />
+      {visibleDays.length === 0 && <Message text={filter === 'all' ? 'На выбранный период осмотров нет' : 'Таких осмотров нет'} />}
+      {visibleDays.map((day) => (
         <section key={day.date} className={styles.day}>
           <h2>{formatDayTitle(day.date)}</h2>
           <SlotGrid

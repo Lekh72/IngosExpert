@@ -24,12 +24,16 @@ export function SlotGrid({ slots, mode, onToggle, onOpen }: Props) {
     <div className={styles.grid}>
       {slots.map((slot) => {
         const busy = slot.state === 'busy'
-        const title = busy ? `${slot.client || labels.busy}${slot.confirmed ? ', подтверждён' : ''}` : labels[slot.state]
+        const tone = slot.cancelled ? styles.cancelled : busy && !slot.confirmed ? styles.unconfirmed : slot.confirmed ? styles.confirmed : ''
+        const caption = slot.client || (slot.cancelled ? 'Аннулирован' : slot.confirmed ? 'Подтверждён' : 'Не подтверждён')
+        const title = busy
+          ? `${slot.client || labels.busy}${slot.cancelled ? ', аннулирован' : slot.confirmed ? ', подтверждён' : ', не подтверждён'}`
+          : labels[slot.state]
         return (
           <button
             key={slot.time}
             type="button"
-            className={`${styles.slot} ${styles[slot.state]} ${slot.confirmed ? styles.confirmed : ''}`}
+            className={`${styles.slot} ${styles[slot.state]} ${tone}`}
             title={title}
             onClick={() => {
               if (mode === 'view') {
@@ -40,7 +44,7 @@ export function SlotGrid({ slots, mode, onToggle, onOpen }: Props) {
             }}
           >
             <span>{slot.time}</span>
-            {busy && <small>{slot.confirmed ? 'Подтверждён' : slot.client || 'Занят'}</small>}
+            {busy && <small>{caption}</small>}
           </button>
         )
       })}

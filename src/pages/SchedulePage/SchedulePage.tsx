@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { ApiError, saveDay } from '../../api/client'
 import type { DaySchedule, Slot } from '../../api/types'
 import { DayCard } from '../../components/DayCard/DayCard'
+import { SlotFilter, type SlotFilterValue } from '../../components/SlotFilter/SlotFilter'
+import { slotMatches } from '../../utils/slots'
 import { Loading, Message } from '../../components/ScreenState/ScreenState'
 import { WeekSwitcher } from '../../components/WeekSwitcher/WeekSwitcher'
 import { useSchedule, useWeek } from '../../hooks/useSchedule'
@@ -16,6 +18,7 @@ export function SchedulePage() {
   const [saveError, setSaveError] = useState('')
   const [warnings, setWarnings] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
+  const [filter, setFilter] = useState<SlotFilterValue>('all')
 
   useEffect(() => {
     if (schedule.data) {
@@ -141,7 +144,7 @@ export function SchedulePage() {
   }
 
   if (schedule.loading && !schedule.data) return <Loading />
-  if (schedule.error?.status === 401) return <Message text="Обратитесь к администратору для привязки" />
+  if (schedule.error?.status === 401) return <Message text={schedule.error.message} />
   if (schedule.error && !schedule.data) {
     return <Message text={schedule.error.message} action="Повторить" onAction={schedule.reload} />
   }
@@ -149,12 +152,16 @@ export function SchedulePage() {
   return (
     <>
       <WeekSwitcher label={week.label} onPrev={week.prev} onNext={week.next} />
-      {days.map((day) => (
+      <SlotFilter value={filter} onChange={setFilter} />
+      {days
+        .filter((day) => filter === 'all' || day.slots.some((slot) => slotMatches(slot, filter)))
+        .map((day) => (
         <DayCard
           key={day.date}
           day={day}
           addresses={schedule.data?.addresses ?? []}
           notice={notices[day.date]}
+          filter={filter}
           onChange={updateDay}
           onToggle={(time) => toggle(day.date, time)}
           onLunch={() => lunch(day.date)}

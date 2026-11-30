@@ -6,6 +6,7 @@ export interface Slot {
   inspection_id?: string
   client?: string
   confirmed?: boolean
+  cancelled?: boolean
   reason?: string
 }
 
@@ -47,6 +48,7 @@ export interface Inspection {
   vehicle: { vin: string; plate: string }
   status: string
   confirmed_by_expert: boolean
+  cancelled?: boolean
   comment: string
   documents: InspectionDocument[]
   expert?: Expert

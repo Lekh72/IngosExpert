@@ -40,11 +40,11 @@ export function InspectionCard({ inspection, pending, onConfirm, onBack, onOpenD
       </section>
       <p>
         Статус: {inspection.status}
-        {inspection.confirmed_by_expert ? ' · подтверждён' : ''}
+        {inspection.cancelled ? ' · аннулирован' : inspection.confirmed_by_expert ? ' · подтверждён' : ' · не подтверждён'}
       </p>
       {inspection.comment && <p>{inspection.comment}</p>}
-      <button type="button" className="primary" disabled={inspection.confirmed_by_expert || pending} onClick={onConfirm}>
-        {inspection.confirmed_by_expert ? 'Подтверждён' : pending ? 'Сохраняем…' : 'Подтвердить слот'}
+      <button type="button" className="primary" disabled={inspection.cancelled || inspection.confirmed_by_expert || pending} onClick={onConfirm}>
+        {inspection.cancelled ? 'Аннулирован' : inspection.confirmed_by_expert ? 'Подтверждён' : pending ? 'Сохраняем…' : 'Подтвердить слот'}
       </button>
       <section>
         <h3>Документы</h3>
