@@ -22,9 +22,27 @@ export function initDataValue(): string {
   return window.Telegram?.WebApp?.initData || import.meta.env.VITE_DEV_INIT_DATA || ''
 }
 
-function authHeaders(): HeadersInit {
+async function readInitData(): Promise<string> {
+  const app = window.Telegram?.WebApp
+  app?.ready()
+  app?.expand()
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const value = app?.initData || import.meta.env.VITE_DEV_INIT_DATA || ''
+    if (value) return value
+    await new Promise((resolve) => window.setTimeout(resolve, 100))
+  }
+  return ''
+}
+
+function withInitData(url: string, initData: string): string {
+  if (!initData) return url
+  const separator = url.includes('?') ? '&' : '?'
+  return `${url}${separator}initData=${encodeURIComponent(initData)}`
+}
+
+function authHeaders(initData: string): HeadersInit {
   return {
-    'X-Telegram-Init-Data': initDataValue(),
+    'X-Telegram-Init-Data': initData,
   }
 }
 
@@ -44,8 +62,10 @@ export async function getSchedule(dateFrom: string, dateTo: string, force = fals
   if (!force && scheduleCache && scheduleCache.key === key && Date.now() - scheduleCache.at < CACHE_MS) {
     return scheduleCache.data
   }
-  const url = `${apiBase()}/expert/schedule?date_from=${dateFrom}&date_to=${dateTo}`
-  const response = await fetch(url, { headers: authHeaders() })
+  const initData = await readInitData()
+  if (!initData) throw new ApiError(401, 'Telegram не передал данные входа. Закройте приложение и откройте его из меню бота.')
+  const url = withInitData(`${apiBase()}/expert/schedule?date_from=${dateFrom}&date_to=${dateTo}`, initData)
+  const response = await fetch(url, { headers: authHeaders(initData) })
   if (!response.ok) throw await parseError(response)
   const data = (await response.json()) as ScheduleResponse
   rememberExpert(data.expert)
@@ -66,9 +86,11 @@ export async function saveDay(body: {
   time_to: string
   slots: { time: string; available: boolean }[]
 }): Promise<{ warnings: string[] }> {
-  const response = await fetch(`${apiBase()}/expert/schedule/save`, {
+  const initData = await readInitData()
+  if (!initData) throw new ApiError(401, 'Telegram не передал данные входа. Закройте приложение и откройте его из меню бота.')
+  const response = await fetch(withInitData(`${apiBase()}/expert/schedule/save`, initData), {
     method: 'POST',
-    headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+    headers: { ...authHeaders(initData), 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
   if (!response.ok) throw await parseError(response)
@@ -78,7 +100,9 @@ export async function saveDay(body: {
 }
 
 export async function getInspection(id: string): Promise<Inspection> {
-  const response = await fetch(`${apiBase()}/expert/inspection/${id}`, { headers: authHeaders() })
+  const initData = await readInitData()
+  if (!initData) throw new ApiError(401, 'Telegram не передал данные входа. Закройте приложение и откройте его из меню бота.')
+  const response = await fetch(withInitData(`${apiBase()}/expert/inspection/${id}`, initData), { headers: authHeaders(initData) })
   if (!response.ok) throw await parseError(response)
   const inspection = (await response.json()) as Inspection
   rememberExpert(inspection.expert)
@@ -86,9 +110,11 @@ export async function getInspection(id: string): Promise<Inspection> {
 }
 
 export async function confirmInspection(id: string): Promise<void> {
-  const response = await fetch(`${apiBase()}/expert/inspection/${id}/confirm`, {
+  const initData = await readInitData()
+  if (!initData) throw new ApiError(401, 'Telegram не передал данные входа. Закройте приложение и откройте его из меню бота.')
+  const response = await fetch(withInitData(`${apiBase()}/expert/inspection/${id}/confirm`, initData), {
     method: 'POST',
-    headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+    headers: { ...authHeaders(initData), 'Content-Type': 'application/json' },
     body: JSON.stringify({ confirmed: true }),
   })
   if (!response.ok) throw await parseError(response)
