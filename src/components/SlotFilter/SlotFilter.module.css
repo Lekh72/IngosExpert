@@ -2,10 +2,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .filters button {
-  flex: 1 0 auto;
+  flex: 0 0 auto;
+  max-width: 100%;
   border: 0;
   border-radius: 999px;
   padding: 8px 12px;
@@ -14,6 +17,7 @@
   font: inherit;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.15;
   white-space: nowrap;
   box-shadow: var(--shadow);
 }

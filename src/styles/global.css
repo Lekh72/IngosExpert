@@ -48,6 +48,8 @@ a { color: var(--navy); }
 }
 
 .app {
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -111,6 +113,7 @@ a { color: var(--navy); }
 }
 
 .main {
+  min-width: 0;
   padding: 12px 12px 24px;
   display: flex;
   flex-direction: column;
