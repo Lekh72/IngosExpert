@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './AppShell'
 import { InspectionDetail } from './pages/InspectionDetail/InspectionDetail'
 import { InspectionsPage } from './pages/InspectionsPage/InspectionsPage'
@@ -11,7 +11,8 @@ export function App() {
     <BrowserRouter basename={basename}>
       <AppShell>
         <Routes>
-          <Route path="/" element={<SchedulePage />} />
+          <Route path="/" element={<Navigate to="/inspections" replace />} />
+          <Route path="/schedule" element={<SchedulePage />} />
           <Route path="/inspections" element={<InspectionsPage />} />
           <Route path="/inspection/:id" element={<InspectionDetail />} />
         </Routes>

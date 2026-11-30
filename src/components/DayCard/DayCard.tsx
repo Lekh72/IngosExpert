@@ -1,7 +1,5 @@
 import type { DaySchedule } from '../../api/types'
-import type { SlotFilterValue } from '../SlotFilter/SlotFilter'
 import { formatDayTitle } from '../../utils/dates'
-import { slotMatches } from '../../utils/slots'
 import { SlotGrid } from '../SlotGrid/SlotGrid'
 import styles from './DayCard.module.css'
 
@@ -12,10 +10,9 @@ interface Props {
   onChange: (day: DaySchedule) => void
   onToggle: (time: string) => void
   onLunch: () => void
-  filter?: SlotFilterValue
 }
 
-export function DayCard({ day, addresses, notice, onChange, onToggle, onLunch, filter = 'all' }: Props) {
+export function DayCard({ day, addresses, notice, onChange, onToggle, onLunch }: Props) {
   const addressOptions = Array.from(new Set([day.address, ...addresses].filter(Boolean)))
 
   return (
@@ -75,7 +72,7 @@ export function DayCard({ day, addresses, notice, onChange, onToggle, onLunch, f
             </datalist>
           </label>
           {notice && <p className={styles.notice}>{notice}</p>}
-          <SlotGrid slots={day.slots.filter((slot) => slotMatches(slot, filter))} mode="edit" onToggle={onToggle} />
+          <SlotGrid slots={day.slots} mode="edit" onToggle={onToggle} />
           <button type="button" className="ghost" onClick={onLunch}>
             Обед
           </button>
